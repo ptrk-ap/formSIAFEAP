@@ -277,17 +277,6 @@ export const createFichaPDF = async (data) => {
     ],
     colLeftW
   )
-  drawTwoColRow(
-    [
-      { text: 'Endereço: ', bold: true },
-      { text: data.endereco || '' },
-    ],
-    [
-      { text: 'Fone: ', bold: true },
-      { text: data.foneOrgao || '' },
-    ],
-    colLeftW
-  )
 
   y += 1.6
 
@@ -743,7 +732,7 @@ export const createFichaPDF = async (data) => {
     LEFT + halfW,
     [
       ['2020', '2021', '2022', '2023', '2024', 'Todos'],
-      ['2025', '2026'],
+      ['2025', '2026', '2027'],
     ],
     false
   )

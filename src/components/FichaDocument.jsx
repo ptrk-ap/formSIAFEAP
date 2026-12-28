@@ -17,9 +17,9 @@ export const FichaDocument = ({ data, printableRef, id = 'ficha-impressao' }) =>
   const headerBg = '#e5e7eb'
 
   return (
-    <div 
+    <div
       ref={printableRef}
-      id={id} 
+      id={id}
       className="ficha-document-root"
       style={{
         width: '794px',
@@ -38,11 +38,11 @@ export const FichaDocument = ({ data, printableRef, id = 'ficha-impressao' }) =>
       }}
     >
       {/* CABEÇALHO SUPERIOR */}
-      <div style={{ 
-        display: 'flex', 
-        alignItems: 'center', 
-        justifyContent: 'space-between', 
-        borderBottom: '1px solid #000000', 
+      <div style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        borderBottom: '1px solid #000000',
         paddingBottom: '4px',
         marginBottom: '6px'
       }}>
@@ -66,22 +66,22 @@ export const FichaDocument = ({ data, printableRef, id = 'ficha-impressao' }) =>
       </div>
 
       {/* 1. IDENTIFICAÇÃO DO ÓRGÃO */}
-      <table style={{ 
-        width: '100%', 
-        borderCollapse: 'separate', 
-        borderSpacing: 0, 
-        border: borderStyle, 
+      <table style={{
+        width: '100%',
+        borderCollapse: 'separate',
+        borderSpacing: 0,
+        border: borderStyle,
         marginBottom: '6px',
         fontSize: '10.5px'
       }}>
         <thead>
           <tr style={{ backgroundColor: headerBg }}>
-            <th colSpan="2" style={{ 
-              borderBottom: borderStyle, 
-              padding: '3px 6px', 
-              textAlign: 'center', 
-              fontWeight: 'bold', 
-              fontSize: '11px' 
+            <th colSpan="2" style={{
+              borderBottom: borderStyle,
+              padding: '3px 6px',
+              textAlign: 'center',
+              fontWeight: 'bold',
+              fontSize: '11px'
             }}>
               IDENTIFICAÇÃO DO ÓRGÃO
             </th>
@@ -89,41 +89,33 @@ export const FichaDocument = ({ data, printableRef, id = 'ficha-impressao' }) =>
         </thead>
         <tbody>
           <tr>
-            <td style={{ width: '70%', borderBottom: borderStyle, borderRight: borderStyle, padding: '4px 6px', verticalAlign: 'top' }}>
+            <td style={{ width: '70%', borderRight: borderStyle, padding: '4px 6px', verticalAlign: 'top' }}>
               <strong>*Unidade Gestora:</strong> {data.unidadeGestora || ''}
             </td>
-            <td style={{ width: '30%', borderBottom: borderStyle, padding: '4px 6px', verticalAlign: 'top' }}>
+            <td style={{ width: '30%', padding: '4px 6px', verticalAlign: 'top' }}>
               <strong>Código UG:</strong> {data.codigoUG || ''}
-            </td>
-          </tr>
-          <tr>
-            <td style={{ borderRight: borderStyle, padding: '4px 6px', verticalAlign: 'top' }}>
-              <strong>Endereço:</strong> {data.endereco || ''}
-            </td>
-            <td style={{ padding: '4px 6px', verticalAlign: 'top' }}>
-              <strong>Fone:</strong> {data.foneOrgao || ''}
             </td>
           </tr>
         </tbody>
       </table>
 
       {/* 2. IDENTIFICAÇÃO FUNCIONAL DO SERVIDOR */}
-      <table style={{ 
-        width: '100%', 
-        borderCollapse: 'separate', 
-        borderSpacing: 0, 
-        border: borderStyle, 
+      <table style={{
+        width: '100%',
+        borderCollapse: 'separate',
+        borderSpacing: 0,
+        border: borderStyle,
         marginBottom: '2px',
         fontSize: '10.5px'
       }}>
         <thead>
           <tr style={{ backgroundColor: headerBg }}>
-            <th colSpan="2" style={{ 
-              borderBottom: borderStyle, 
-              padding: '3px 6px', 
-              textAlign: 'center', 
-              fontWeight: 'bold', 
-              fontSize: '11px' 
+            <th colSpan="2" style={{
+              borderBottom: borderStyle,
+              padding: '3px 6px',
+              textAlign: 'center',
+              fontWeight: 'bold',
+              fontSize: '11px'
             }}>
               IDENTIFICAÇÃO FUNCIONAL DO SERVIDOR
             </th>
@@ -164,7 +156,7 @@ export const FichaDocument = ({ data, printableRef, id = 'ficha-impressao' }) =>
                 ({data.situacaoFuncional === 'contrato' ? 'X' : ' '}) Contrato Administrativo
               </span>
               <span style={{ whiteSpace: 'nowrap' }}>
-                ({data.situacaoFuncional === 'outra' ? 'X' : ' '}) Outra, favor informar: 
+                ({data.situacaoFuncional === 'outra' ? 'X' : ' '}) Outra, favor informar:
                 <span style={{ textDecoration: 'underline', marginLeft: '4px' }}>
                   {data.situacaoFuncional === 'outra' && data.situacaoOutra ? data.situacaoOutra : '____________________'}
                 </span>
@@ -180,11 +172,11 @@ export const FichaDocument = ({ data, printableRef, id = 'ficha-impressao' }) =>
       </div>
 
       {/* 3. PERFIL DE FUNCIONALIDADE */}
-      <table style={{ 
-        width: '100%', 
-        borderCollapse: 'separate', 
-        borderSpacing: 0, 
-        border: borderStyle, 
+      <table style={{
+        width: '100%',
+        borderCollapse: 'separate',
+        borderSpacing: 0,
+        border: borderStyle,
         marginBottom: '4px',
         fontSize: '9.5px'
       }}>
@@ -259,11 +251,11 @@ export const FichaDocument = ({ data, printableRef, id = 'ficha-impressao' }) =>
           {/* 5 - Órgãos de Controle */}
           <tr>
             <td style={{ borderBottom: borderStyle, borderRight: borderStyle, padding: '3px 6px' }}>
-              <span style={{ fontWeight: 'bold', display: 'inline-block', width: '135px' }}>5 - Órgãos de Controle</span>
-              ({hasPerfil('5') ? 'X' : ' '}) TCE/AL/TJ/MP
+              <span style={{ fontWeight: 'bold', display: 'inline-block', width: '135px' }}>5 - Órgãos de Controle Externo</span>
+              ({hasPerfil('5') ? 'X' : ' '})
             </td>
             <td style={{ borderBottom: borderStyle, padding: '3px 6px', fontSize: '9px' }}>
-              Consulta todas as funcionalidades operacionais do Sistema em totas as UG`s
+              TCE/AL/TJ/MP Consulta todas as funcionalidades operacionais do Sistema em totas as UG`s
             </td>
           </tr>
 
@@ -324,13 +316,13 @@ export const FichaDocument = ({ data, printableRef, id = 'ficha-impressao' }) =>
       </table>
 
       {/* OBSERVAÇÃO TRAMITAÇÃO */}
-      <div style={{ 
-        fontSize: '9.5px', 
-        lineHeight: '1.25', 
-        marginBottom: '6px', 
-        border: '1px solid #d1d5db', 
-        padding: '3px 6px', 
-        backgroundColor: '#fffbeb' 
+      <div style={{
+        fontSize: '9.5px',
+        lineHeight: '1.25',
+        marginBottom: '6px',
+        border: '1px solid #d1d5db',
+        padding: '3px 6px',
+        backgroundColor: '#fffbeb'
       }}>
         <strong>OBS:</strong> Quando o perfil escolhido for <strong>1, 2, 5, 6 e 7</strong> a solicitação deve ser encaminhada para a <strong>SEPLAN</strong>, quando for <strong>1, 3, 8 e 9</strong> para a <strong>SEFAZ</strong> e quando a escolha for <strong>4</strong> para a <strong>CGE</strong>.
       </div>
@@ -342,7 +334,7 @@ export const FichaDocument = ({ data, printableRef, id = 'ficha-impressao' }) =>
         </div>
         <div style={{ padding: '4px 6px', lineHeight: '1.4' }}>
           <div>
-            ({data.tipoAcessoUG === 'uma' ? 'X' : ' '}) <strong>Uma UG,</strong> favor informar o código da UG: 
+            ({data.tipoAcessoUG === 'uma' ? 'X' : ' '}) <strong>Uma UG,</strong> favor informar o código da UG:
             <span style={{ textDecoration: 'underline', marginLeft: '4px', fontWeight: 'bold' }}>
               {data.tipoAcessoUG === 'uma' && data.acessoUGUnica ? data.acessoUGUnica : '______'}
             </span>
@@ -395,7 +387,7 @@ export const FichaDocument = ({ data, printableRef, id = 'ficha-impressao' }) =>
                   ({siafeYears.includes(ano) ? 'X' : ' '}) {ano}
                 </div>
               ))}
-              {['2025', '2026'].map(ano => (
+              {['2025', '2026', '2027'].map(ano => (
                 <div key={ano}>
                   ({siafeYears.includes(ano) ? 'X' : ' '}) {ano}
                 </div>
@@ -410,22 +402,22 @@ export const FichaDocument = ({ data, printableRef, id = 'ficha-impressao' }) =>
       </div>
 
       {/* 6. AUTORIZAÇÃO DO GESTOR */}
-      <table style={{ 
-        width: '100%', 
-        borderCollapse: 'separate', 
-        borderSpacing: 0, 
-        border: borderStyle, 
+      <table style={{
+        width: '100%',
+        borderCollapse: 'separate',
+        borderSpacing: 0,
+        border: borderStyle,
         marginBottom: '4px',
         fontSize: '10.5px'
       }}>
         <thead>
           <tr style={{ backgroundColor: headerBg }}>
-            <th colSpan="2" style={{ 
-              borderBottom: borderStyle, 
-              padding: '3px 6px', 
-              textAlign: 'center', 
-              fontWeight: 'bold', 
-              fontSize: '11px' 
+            <th colSpan="2" style={{
+              borderBottom: borderStyle,
+              padding: '3px 6px',
+              textAlign: 'center',
+              fontWeight: 'bold',
+              fontSize: '11px'
             }}>
               AUTORIZAÇÃO DO GESTOR
             </th>

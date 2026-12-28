@@ -4,11 +4,11 @@ import { FichaDocument } from './components/FichaDocument'
 import { generatePDF, printDocument } from './utils/pdfGenerator'
 import { validateSiafeForm, validateSiafeStep } from './utils/validators'
 import { UGS_LIST } from './utils/ugsParser'
-import { 
-  CheckCircle, 
-  Printer, 
-  Eye, 
-  FileText, 
+import {
+  CheckCircle,
+  Printer,
+  Eye,
+  FileText,
   ZoomIn,
   ZoomOut,
   Download,
@@ -30,13 +30,14 @@ export const App = () => {
 
   // Obter data atual para padrão
   const hoje = new Date()
+  const anoAtual = String(hoje.getFullYear())
+  const siafeYearsDisponiveis = ['2020', '2021', '2022', '2023', '2024', '2025', '2026', '2027']
+  const defaultSiafeYears = siafeYearsDisponiveis.includes(anoAtual) ? [anoAtual] : []
   const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro']
 
   const initialData = {
     unidadeGestora: '',
     codigoUG: '',
-    endereco: '',
-    foneOrgao: '',
     nome: '',
     foneServidor: '',
     cpf: '',
@@ -51,7 +52,7 @@ export const App = () => {
     acessoUGUnica: '',
     acessoUGMultiplas: '',
     siplagYears: [],
-    siafeYears: ['2024', '2025', '2026'],
+    siafeYears: defaultSiafeYears,
     gestorNome: '',
     gestorCargo: '',
     dataDia: String(hoje.getDate()).padStart(2, '0'),
@@ -66,8 +67,6 @@ export const App = () => {
     setFormData({
       unidadeGestora: demoUG ? demoUG.labelFicha : 'SEFAZ - SECRETARIA DE ESTADO DA FAZENDA',
       codigoUG: demoUG ? demoUG.codigo : '140101',
-      endereco: 'Av. Raimundo Álvares da Costa, nº 555 - Centro, Macapá-AP',
-      foneOrgao: '(96) 3212-1000',
       nome: 'PAULO SILVA DOS SANTOS',
       foneServidor: '(96) 99188-4422',
       cpf: '741.852.963-00',
@@ -82,7 +81,7 @@ export const App = () => {
       acessoUGUnica: demoUG ? demoUG.codigo : '140101',
       acessoUGMultiplas: '',
       siplagYears: ['2018', '2019'],
-      siafeYears: ['2024', '2025', '2026'],
+      siafeYears: defaultSiafeYears,
       gestorNome: 'JESUS DE NAZARÉ ALMEIDA PEREIRA',
       gestorCargo: 'Secretário de Estado da Fazenda',
       dataDia: String(hoje.getDate()).padStart(2, '0'),
@@ -198,7 +197,7 @@ export const App = () => {
       setIsGenerating(true)
       const nomeFormatado = (formData.nome || 'Servidor').replace(/[^a-zA-Z0-9]/g, '_')
       const fileName = `Ficha_Cadastramento_SiafeAP_${nomeFormatado}.pdf`
-      
+
       // Gera o PDF vetorial diretamente com os dados preenchidos
       await generatePDF(formData, fileName)
 
@@ -269,15 +268,7 @@ export const App = () => {
                 </button>
 
                 {/* Imprimir */}
-                <button
-                  type="button"
-                  onClick={printDocument}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition shadow-sm"
-                  title="Imprimir ou Salvar em PDF pelo navegador (Ctrl+P)"
-                >
-                  <Printer className="w-4 h-4 text-slate-400" />
-                  <span className="hidden sm:inline">Imprimir</span>
-                </button>
+
 
                 {/* BOTÃO FINALIZAR */}
                 <button
@@ -306,9 +297,9 @@ export const App = () => {
       {/* CONTEÚDO PRINCIPAL */}
       <main className="flex-1 max-w-5xl w-full mx-auto p-4 md:p-6 no-print">
         {!showPreview ? (
-          <SiafeForm 
-            formData={formData} 
-            setFormData={setFormData} 
+          <SiafeForm
+            formData={formData}
+            setFormData={setFormData}
             onFillDemo={handleFillDemo}
             onReset={handleReset}
             errors={errors}
@@ -367,7 +358,7 @@ export const App = () => {
                     {Math.round(previewScale * 100)}%
                   </span>
                 </div>
-                
+
                 {/* Controles de Zoom */}
                 <div className="flex items-center gap-1.5 bg-slate-900 px-2 py-1 rounded-lg border border-slate-700">
                   <button
@@ -399,8 +390,8 @@ export const App = () => {
 
               {/* Contêiner de Visualização com Scroll */}
               <div className="overflow-x-auto overflow-y-auto max-h-[78vh] rounded-xl bg-slate-900/60 p-3 flex justify-center">
-                <div 
-                  style={{ 
+                <div
+                  style={{
                     transform: `scale(${previewScale})`,
                     transformOrigin: 'top center',
                     marginBottom: `${(previewScale - 1) * 1120}px`
@@ -417,14 +408,7 @@ export const App = () => {
                   Visualização da folha A4 oficial pronta para emissão.
                 </span>
                 <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={printDocument}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition"
-                  >
-                    <Printer className="w-3.5 h-3.5" />
-                    Imprimir
-                  </button>
+
                   <button
                     type="button"
                     onClick={handleFinalizar}
@@ -452,7 +436,7 @@ export const App = () => {
                   <p className="text-xs text-emerald-100">Todos os dados foram validados com sucesso.</p>
                 </div>
               </div>
-              <button 
+              <button
                 type="button"
                 onClick={() => setShowFinalModal(false)}
                 className="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition"
@@ -493,7 +477,8 @@ export const App = () => {
               )}
 
               <p className="text-slate-600 leading-relaxed">
-                Clique no botão abaixo para baixar a <strong>Ficha de Cadastramento oficial em formato PDF</strong> pronta para assinatura e protocolo.
+                A seguir, você deverá adicionar a assinatura do gestor de sua UG à ficha de solicitação
+                e encaminhar via <strong>OFÍCIO</strong> ao órgão responsável pelo cadastro do seu perfil.
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
